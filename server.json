@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.bricktrack/mcp",
+  "title": "BrickTrack",
+  "description": "Track LEGO set prices with a scheduled watchlist, price history and alerts.",
+  "version": "0.1.0",
+  "websiteUrl": "https://www.bricktrack.dev",
+  "repository": {
+    "url": "https://github.com/bricktrackdev/bricktrack-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@bricktrack/mcp",
+      "version": "0.1.0",
+      "environmentVariables": [
+        {
+          "name": "BRICKTRACK_API_KEY",
+          "description": "BrickTrack API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.bricktrack.dev/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your BrickTrack API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

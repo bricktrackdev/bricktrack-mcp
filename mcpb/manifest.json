@@ -1,0 +1,96 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "bricktrack-mcp",
+  "display_name": "BrickTrack",
+  "version": "0.1.0",
+  "description": "BrickTrack LEGO price tracking API for Claude.",
+  "long_description": "Track LEGO set prices with a scheduled watchlist, price history and alerts.\n\nLEGO® is a trademark of the LEGO Group of companies which does not sponsor, authorize or endorse this software.",
+  "author": {
+    "name": "BrickTrack",
+    "email": "contact@bricktrack.dev",
+    "url": "https://www.bricktrack.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bricktrackdev/bricktrack-mcp"
+  },
+  "homepage": "https://www.bricktrack.dev",
+  "documentation": "https://github.com/bricktrackdev/bricktrack-mcp#readme",
+  "support": "mailto:contact@bricktrack.dev",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/stdio.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/dist/stdio.js"],
+      "env": {
+        "BRICKTRACK_API_KEY": "${user_config.BRICKTRACK_API_KEY}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "check_product",
+      "description": "Asks for a check right away (1 credit), at most once per 5 minutes; earlier calls return the product unchanged. A paused product has to be resumed first. The check runs in the background; with wait=t…"
+    },
+    {
+      "name": "untrack_product",
+      "description": "Removes the product and its price history."
+    },
+    {
+      "name": "get_account",
+      "description": "Your plan, the credits left (monthly allowance and packs), how many products you track and the credits they use per month, the credits each alert email costs, the days of history you can read and, on…"
+    },
+    {
+      "name": "get_price_history",
+      "description": "The product's latest state and every price read of the period, oldest first. The history covers every read of this set number on this marketplace, including those made before you added it, so a produ…"
+    },
+    {
+      "name": "get_set_history",
+      "description": "Every price BrickTrack read for a set number on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 point…"
+    },
+    {
+      "name": "list_products",
+      "description": "Your watchlist, newest first, with each product's latest state and its recent prices (trend). Filter with set_number (and marketplace) to know if a product is tracked, or with filter to get the same…"
+    },
+    {
+      "name": "search_sets",
+      "description": "LEGO sets matching a name, a theme or the start of a set number (up to 20, the biggest first), from BrickTrack's catalog of official sets, to find the set number to track. price is null: a set's pric…"
+    },
+    {
+      "name": "track_product",
+      "description": "Adds a set number or a LEGO link to your watchlist. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get the answer…"
+    },
+    {
+      "name": "update_product",
+      "description": "Target price, drop alerts, check interval, or pause. Send only what changes. On the free plan, alerts (price drop, back in stock, target price) email for the first 5 products added among the active o…"
+    }
+  ],
+  "tools_generated": false,
+  "keywords": [
+    "mcp",
+    "bricktrack",
+    "lego",
+    "price-tracking",
+    "price-history",
+    "lego-sets"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20"
+    }
+  },
+  "user_config": {
+    "BRICKTRACK_API_KEY": {
+      "type": "string",
+      "title": "BrickTrack API key",
+      "description": "Your API key from https://www.bricktrack.dev/app.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}
