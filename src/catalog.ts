@@ -104,7 +104,7 @@ export const CATALOG: readonly EndpointEntry[] = [
     path: "/history",
     methods: ["GET"],
     description:
-      "Price history of any set number. Every price BrickTrack read for a set number on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 points is thinned evenly, keeping its first a…",
+      "Price history of any set number. Every price BrickTrack read for a set number on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's isn't p…",
     params: [
       {
         name: "set_number",
@@ -227,7 +227,7 @@ export const CATALOG: readonly EndpointEntry[] = [
         name: "product",
         type: "string",
         required: true,
-        description: "set number (75192) or LEGO product link",
+        description: "set number (75192) or LEGO product link.",
       },
       {
         name: "marketplace",
@@ -297,7 +297,6 @@ export const CATALOG: readonly EndpointEntry[] = [
         required: false,
         description:
           "Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.",
-        default: 1440,
       },
       {
         name: "alert_on_drop",
@@ -310,7 +309,8 @@ export const CATALOG: readonly EndpointEntry[] = [
         name: "paused",
         type: "boolean",
         required: false,
-        description: "Stop checking (and charging) for now; false resumes",
+        description:
+          "Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team)",
       },
     ],
     hints: {

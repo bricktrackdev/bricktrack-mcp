@@ -3,7 +3,7 @@
   "manifest_version": "0.4",
   "name": "bricktrack-mcp",
   "display_name": "BrickTrack",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "BrickTrack LEGO price tracking API for Claude.",
   "long_description": "Track LEGO set prices with a scheduled watchlist, price history and alerts.\n\nLEGO® is a trademark of the LEGO Group of companies which does not sponsor, authorize or endorse this software.",
   "author": {
@@ -49,7 +49,7 @@
     },
     {
       "name": "get_set_history",
-      "description": "Every price BrickTrack read for a set number on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 point…"
+      "description": "Every price BrickTrack read for a set number on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another…"
     },
     {
       "name": "list_products",

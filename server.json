@@ -3,7 +3,7 @@
   "name": "dev.bricktrack/mcp",
   "title": "BrickTrack",
   "description": "Track LEGO set prices with a scheduled watchlist, price history and alerts.",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "websiteUrl": "https://www.bricktrack.dev",
   "repository": {
     "url": "https://github.com/bricktrackdev/bricktrack-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "@bricktrack/mcp",
-      "version": "0.1.0",
+      "version": "0.3.0",
       "environmentVariables": [
         {
           "name": "BRICKTRACK_API_KEY",
