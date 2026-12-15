@@ -2,6 +2,8 @@
 
 [![bricktrackdev/bricktrack-mcp MCP server](https://glama.ai/mcp/servers/bricktrackdev/bricktrack-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bricktrackdev/bricktrack-mcp)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bricktrackdev-bricktrack-mcp-8d90d75d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bricktrackdev-bricktrack-mcp-8d90d75d)
+
 Official [Model Context Protocol](https://modelcontextprotocol.io) server for the [BrickTrack](https://www.bricktrack.dev) LEGO price tracking API.
 
 Track LEGO set prices with a scheduled watchlist, price history and alerts.
